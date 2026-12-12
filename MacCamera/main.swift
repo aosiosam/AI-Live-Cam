@@ -8,8 +8,8 @@ let queue = DispatchQueue(label: "com.ai-live-cam.frames")
 let width = 640, height = 480
 var descriptionRef: CMVideoFormatDescription?
 guard CMVideoFormatDescriptionCreate(allocator: nil, codecType: kCVPixelFormatType_32BGRA,
-    width: Int32(width), height: Int32(height), extensions: nil, formatDescriptionOut: &descriptionRef) == 0,
-    let format = descriptionRef else { fatalError("BGRA format unavailable") }
+    width: Int32(width), height: Int32(height), extensions: nil, formatDescriptionOut: &descriptionRef) == 0 else { fatalError("BGRA format unavailable") }
+let format = descriptionRef!
 
 final class Port: NSObject, CMIOExtensionStreamSource {
     let input: Bool
@@ -159,5 +159,6 @@ final class Camera: NSObject, CMIOExtensionDeviceSource, CMIOExtensionProviderSo
 let camera = Camera()
 try camera.run()
 dispatchMain()
+
 
 
