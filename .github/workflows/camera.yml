@@ -1,29 +1,28 @@
-name: Camera compile
+name: Mac app build check
 on:
   push:
     branches: [mac-camera-build-1218]
-    paths: ['MacCamera/**']
+    paths: ['MacCamera/prepare.py', 'MacCamera/build.py', 'MacCamera/main.swift', 'MacCamera/Host.m', '.github/workflows/camera.yml']
 permissions:
   contents: read
 jobs:
   compile:
     runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [arm64, x64]
     defaults:
       run:
         working-directory: MacCamera
     steps:
       - uses: actions/checkout@v4
-      - name: Build both architectures
-        run: |
-          for arch in arm64 x86_64; do
-            xcrun swiftc -swift-version 5 -target "$arch-apple-macos13.0" -O main.swift -o CameraExtension-$arch
-            xcrun clang -target "$arch-apple-macos13.0" -fobjc-arc -O2 Host.m -framework Foundation -framework SystemExtensions -framework CoreMediaIO -framework CoreVideo -framework CoreMedia -o CameraHost-$arch
-            codesign -s - -f CameraHost-$arch
-            codesign -s - -f CameraExtension-$arch
-            codesign --verify --strict CameraHost-$arch
-            codesign --verify --strict CameraExtension-$arch
-          done
+      - run: python3 prepare.py
+      - run: python3 build.py ${{ matrix.arch }}
       - uses: actions/upload-artifact@v4
         with:
-          name: native-camera
-          path: MacCamera/Camera*-*
+          name: camera-check-${{ matrix.arch }}
+          path: MacCamera/AI-live-Cam-*-build-check.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
