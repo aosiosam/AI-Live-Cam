@@ -1,0 +1,29 @@
+name: Camera compile
+on:
+  push:
+    branches: [mac-camera-build-1218]
+    paths: ['MacCamera/**']
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: macos-15
+    defaults:
+      run:
+        working-directory: MacCamera
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build both architectures
+        run: |
+          for arch in arm64 x86_64; do
+            xcrun swiftc -swift-version 5 -target "$arch-apple-macos13.0" -O main.swift -o CameraExtension-$arch
+            xcrun clang -target "$arch-apple-macos13.0" -fobjc-arc -O2 Host.m -framework Foundation -framework SystemExtensions -framework CoreMediaIO -framework CoreVideo -framework CoreMedia -o CameraHost-$arch
+            codesign -s - -f CameraHost-$arch
+            codesign -s - -f CameraExtension-$arch
+            codesign --verify --strict CameraHost-$arch
+            codesign --verify --strict CameraExtension-$arch
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-camera
+          path: MacCamera/Camera*-*
