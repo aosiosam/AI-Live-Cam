@@ -1,0 +1,47 @@
+name: Publish macOS 1.2.18 packages
+on:
+  push:
+    branches: [mac-camera-build-1218]
+    paths: ['.github/workflows/publish-macos-1218.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify and upload the approved build artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag=v1.2.18-macos
+          build=48949183396
+          arm_hash=07501d9f5d9db388a8dc1be7054ea24c329963fe114cadc9de92c8331a2e9b75
+          intel_hash=cd155b083a13ce77e59fa6550f713e09ce690f7593255a932a2cf693260ac64e
+          gh release view "$tag"
+          gh run download "$build" --name camera-check-arm64 --dir arm64
+          gh run download "$build" --name camera-check-x64 --dir x64
+          mv -- arm64/AI-live-Cam-arm64-build-check.zip AI-live-Cam-mac-arm64.zip
+          mv -- x64/AI-live-Cam-x64-build-check.zip AI-live-Cam-mac-x64.zip
+          printf '%s  %s\n' "$arm_hash" AI-live-Cam-mac-arm64.zip "$intel_hash" AI-live-Cam-mac-x64.zip | sha256sum --check --strict
+          upload() {
+            local filename="$1" expected_hash="$2" existing id state size digest
+            existing=$(gh api "repos/$GH_REPO/releases/tags/$tag" --jq ".assets[] | select(.name == \"$filename\") | [.id, .state, .size, .digest] | @tsv")
+            if [[ -n "$existing" ]]; then
+              IFS=$'\t' read -r id state size digest <<< "$existing"
+              if [[ "$state" == uploaded && "$digest" == "sha256:$expected_hash" ]]; then
+                return
+              fi
+              if [[ "$state" != starter || "$size" != 0 ]]; then
+                echo "Refusing to replace a different release asset: $filename" >&2
+                return 1
+              fi
+              gh api --method DELETE "repos/$GH_REPO/releases/assets/$id"
+            fi
+            gh release upload "$tag" "$filename"
+          }
+          upload AI-live-Cam-mac-arm64.zip "$arm_hash"
+          upload AI-live-Cam-mac-x64.zip "$intel_hash"
+          gh release view "$tag" --json assets
