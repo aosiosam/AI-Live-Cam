@@ -31,6 +31,7 @@ jobs:
           path: '*.dmg'
           if-no-files-found: error
           compression-level: 0
+          retention-days: 1
   windows:
     runs-on: windows-2025
     steps:
@@ -44,3 +45,4 @@ jobs:
           path: 'Desktop/AI-live-Cam-Setup.exe'
           if-no-files-found: error
           compression-level: 0
+          retention-days: 1
