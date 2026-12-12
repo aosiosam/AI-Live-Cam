@@ -1,0 +1,46 @@
+name: Desktop 1.2.22
+on:
+  push:
+    branches: [release-1.2.22]
+    paths: ['Desktop/READY']
+permissions:
+  contents: read
+jobs:
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [arm64,x64]
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 Desktop/assemble.py mac
+      - run: python3 MacCamera/build.py ${{ matrix.arch }}
+      - name: Verify bundle and create installer
+        run: |
+          cd MacCamera
+          ditto -x -k AI-live-Cam-${{ matrix.arch }}-build-check.zip stage
+          codesign --verify --deep --strict stage/AI-live-Cam.app
+          cmp app.asar stage/AI-live-Cam.app/Contents/Resources/app.asar
+          hdiutil create -volname "AI-live-Cam" -srcfolder stage -format UDZO -ov ../AI-live-Cam-mac-${{ matrix.arch }}.dmg
+          hdiutil verify ../AI-live-Cam-mac-${{ matrix.arch }}.dmg
+          shasum -a 256 ../*.dmg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-${{ matrix.arch }}
+          path: '*.dmg'
+          if-no-files-found: error
+          compression-level: 0
+  windows:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build installer and verify client
+        shell: pwsh
+        run: ./Desktop/windows.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: 'Desktop/AI-live-Cam-Setup.exe'
+          if-no-files-found: error
+          compression-level: 0
