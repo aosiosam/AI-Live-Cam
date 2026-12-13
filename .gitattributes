@@ -1,2 +1,0 @@
-AI-live-Cam-Setup.exe filter=lfs diff=lfs merge=lfs -text
-AI-live-Cam-mac-*.zip filter=lfs diff=lfs merge=lfs -text
