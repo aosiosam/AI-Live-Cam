@@ -223,6 +223,48 @@ header .logoName{white-space:nowrap}
 #rechargeDialog small,#accountStats{color:#c3d4f7}
 #rechargeDialog input:not([type=radio]){box-sizing:border-box;width:100%;padding:12px;border-radius:10px;background:#080f20;color:white;border:1px solid #ffffff33}
 #rechargeDialog canvas{max-width:100%;height:auto}
+#userPanel{width:min(472px,94vw);padding:22px 26px 14px;border-radius:26px;background:radial-gradient(ellipse at 0 0,#23396699,transparent 55%),radial-gradient(circle at 100% 75%,#30236355,transparent 55%),#0c1224f5;box-shadow:inset 0 1px #ffffff0d,0 28px 90px #0008;color:#f6f8ff}
+#userPanel::backdrop{background:#030615aa;backdrop-filter:blur(6px)}
+#userPanel :is(.accountTop,.identity,.accountName>div,.walletHead,.walletMain,button){display:flex;align-items:center}
+#userPanel :is(.accountTop,.walletMain){justify-content:space-between}
+#userPanel button{background:transparent;margin:0;padding:0;min-height:0;gap:7px;justify-content:center;transition:background .18s,transform .18s,color .18s}
+#userPanel button:focus-visible{outline:2px solid #91d9ff;outline-offset:2px}
+#userPanel button svg,.portrait svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#userPanel .accountTop{font-size:19px;letter-spacing:.02em}
+#userPanel [data-dismiss]{background:#ffffff0e;color:#cad3ec;width:34px;height:34px}
+#userPanel .identity{gap:14px;margin:20px 0 22px}
+#userPanel .portrait{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;flex:none;background:linear-gradient(145deg,#5dcaff,#466af9 49%,#863be7);box-shadow:inset 0 1px 4px #ffffff6b,0 6px 22px #3c5df037}
+#userPanel .portrait svg{width:30px;height:30px;fill:#fff;stroke:none}
+#userPanel .accountName{min-width:0}
+#userPanel .accountName>div{gap:9px;flex-wrap:wrap}
+#usernameLabel{font-size:21px;line-height:1.3}
+#levelLabel{font-size:12px;font-weight:600;color:#c5cefa}
+#levelLabel:not(:has(svg)){padding:1px 9px;border-radius:8px;background:#a9baff1a;border:1px solid #acbcff2b}
+#deviceState{display:flex;align-items:center;gap:7px;color:#b3c1de;font-size:13px;margin-top:5px;min-height:20px}
+#deviceState:not(:empty):before{content:'';width:7px;height:7px;border-radius:50%;background:#f6bc68}
+#deviceState.bound:before{background:#4de4b7;box-shadow:0 0 10px #38d5ab80}
+#userPanel .wallet{isolation:isolate;position:relative;overflow:hidden;padding:13px 21px 17px;background:radial-gradient(ellipse at 85% 10%,#a37dff9c,transparent 52%),linear-gradient(117deg,#1645b2,#3631b5 61%,#682acf);box-shadow:inset 0 0 0 1px #c9e4ff36,inset 0 1px #cff3ff54,0 10px 22px #04082040;border-radius:19px}
+#userPanel .walletArt{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.53}
+#userPanel .walletHead{font-size:14px;color:#e2eaff;gap:2px}
+#userPanel #refreshAccount{width:32px;height:32px}
+#refreshAccount svg{width:16px!important}
+#userPanel .walletMain{gap:8px;flex-wrap:wrap;margin:0 0 13px}
+#balanceAmount{font:750 clamp(34px,9vw,44px)/1.16 system-ui;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+#balanceAmount.compact{font-size:clamp(21px,5vw,29px)}
+#userPanel #rechargeOpen{background:white;color:#3835bf;font-size:14px;font-weight:700;padding:10px 18px;box-shadow:0 5px 16px #14105744;white-space:nowrap}
+#userPanel .walletFoot{padding-top:12px;border-top:1px solid #ffffff30;color:#e6eaff;font-size:13px}
+#paidAmount{font-size:15px;color:white;margin-left:6px}
+#accountStats:not(:empty){font-size:13px;padding:12px 3px 0}
+#userPanel #accountGifts{margin:15px 0 10px;gap:11px;width:100%;padding:14px 13px;border-radius:17px;background:#ffffff09;border:1px solid #c2cfff1a;font-weight:600}
+#userPanel .giftIcon{display:grid;place-items:center;width:35px;height:35px;border-radius:11px;background:#9656ff35;color:#cfafff}
+#accountQuota{margin-left:auto;color:#c0cae8;font-size:13px;font-weight:400}
+#userPanel #siteLogout{margin:auto;font-size:14px;color:#a8b4d1;padding:10px 15px}
+#userPanel #siteLogout svg{width:16px}
+#userPanel #accountGifts:hover,#userPanel [data-dismiss]:hover,#userPanel #refreshAccount:hover{background:#ffffff16}
+#userPanel #siteLogout:hover{color:#ffb7c2}
+#userPanel #rechargeOpen:enabled:hover{transform:translateY(-2px)}
+@media(max-width:420px){#userPanel{padding:16px 15px 9px}#userPanel .wallet{padding-inline:15px}#userPanel #accountGifts{gap:6px;padding-inline:10px;font-size:14px}#accountQuota{font-size:12px}#userPanel #rechargeOpen{padding:9px 13px}}
+@media(prefers-reduced-motion:no-preference){#userPanel[open]{animation:accountIn .24s ease-out}@keyframes accountIn{from{opacity:0;transform:translateY(10px)}}}
 </style>
 <script>
 function visitorSystem(browser) {
@@ -256,7 +298,23 @@ document.documentElement.dataset.system = visitorSystem(navigator)
 <footer>同一设备换号或重新绑定，不重复发放新人奖励。异常领取可能受限。</footer>
 </section>
 <dialog id="shareView" aria-label="邀请好友"><h2>邀请好友</h2><p id="shareProgress"></p><canvas id="inviteQr"></canvas><input id="inviteLink" aria-label="邀请链接" readonly><button id="copyLink">复制链接</button><button id="endShare">关闭</button></dialog>
-<dialog id="userPanel"><div class="dialog-head"><strong>账号中心</strong><button data-dismiss>×</button></div><h2><span id="usernameLabel"></span> <span id="levelLabel"></span></h2><p id="accountStats"></p><button id="rechargeOpen">积分充值</button><button id="siteLogout">退出登录</button></dialog><dialog id="rechargeDialog" aria-labelledby="rechargeTitle">
+<dialog id="userPanel" aria-labelledby="panelTitle">
+ <div class="accountTop"><strong id="panelTitle">我的账户</strong><button data-dismiss aria-label="关闭账户"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <div class="identity"><div class="portrait" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg></div>
+ <div class="accountName"><div><strong id="usernameLabel"></strong><span id="levelLabel"></span></div><span id="deviceState"></span></div></div>
+ <div class="wallet">
+ <svg class="walletArt" viewBox="0 0 450 160" preserveAspectRatio="none" aria-hidden="true"><defs>
+ <linearGradient id="silk" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#4ee6ff" stop-opacity="0"/><stop offset=".49" stop-color="#82ceff" stop-opacity=".7"/><stop offset=".76" stop-color="#c3a3ff"/><stop offset="1" stop-color="#fbdfff" stop-opacity=".1"/></linearGradient>
+ </defs><g fill="none" stroke="url(#silk)" stroke-width=".75"></g></svg>
+ <div class="walletHead"><span>剩余积分</span><button id="refreshAccount" aria-label="刷新账户" title="刷新账户"><svg viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-.8 6M20 4v6h-6"/></svg></button></div>
+ <div class="walletMain"><strong id="balanceAmount">—</strong><button id="rechargeOpen" disabled>积分充值</button></div>
+ <div class="walletFoot">累计充值 <b id="paidAmount">—</b> USDT</div>
+ </div>
+ <div id="accountStats" role="status"></div>
+ <button id="accountGifts"><span class="giftIcon"><svg viewBox="0 0 24 24"><path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C3 9 4 3 7 3c3 0 5 6 5 6s2-6 5-6c3 0 4 6-5 6Z"/></svg></span>邀请福利<span id="accountQuota"></span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+ <button id="siteLogout"><svg viewBox="0 0 24 24"><path d="M10 4H4v16h6m-1-8h12m-5-5 5 5-5 5"/></svg>退出登录</button>
+</dialog>
+<dialog id="rechargeDialog" aria-labelledby="rechargeTitle">
     <div class="dialog-head"><strong id="rechargeTitle">积分充值</strong><button type="button" data-dismiss aria-label="关闭">×</button></div>
     <form id="rechargePlanForm" hidden>
       <fieldset id="rechargeOptions" aria-label="选择充值金额">
@@ -563,7 +621,7 @@ function section(show){
 }
 function render(){
  const d=profile,ready=d?.bound,full=ready&&Math.max(d.used,d.deviceUsed)>=3
- $('accountEntry').textContent=session?'账号':'登录'
+ $('accountEntry').textContent=session?'账户':'登录'
  const left=ready?Math.max(0,3-Math.max(d.used,d.deviceUsed)):0
  $('limit').textContent=ready?'本月剩余可领 '+left+' 次 · 两项合计每月 3 次':'两项福利每月合计最多领 3 次'
  const blocked=ready&&(!d.enabled?'活动已暂停':full?'本月已领满':'')
@@ -628,7 +686,7 @@ function closeAuth(){
 }
 $('showHome').onclick=()=>section(false)
 $('showGifts').onclick=()=>{section(true);if(session&&!busy)reward('gift-info')}
-$('accountEntry').onclick=()=>{if(session){session='';profile=null;requestId++;section(false)}else openAuth()}
+
 $('dismiss').onclick=closeAuth
 modal.addEventListener('cancel',e=>{e.preventDefault();if(!$('terms').hidden)$('termsBack').click();else closeAuth()})
 modal.onclick=e=>{if(e.target===modal)closeAuth()}
@@ -641,7 +699,7 @@ async function post(body){
  const res=await fetch(api,{method:'POST',mode:'cors',credentials:'omit',redirect:'error',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(25000)})
  const data=await res.json()
  if(!data.ok){
- if(res.status===401){session='';profile=null}
+ if(res.status===401&&body.session===session){session='';profile=null}
  throw Error(data.message||'请稍后重试')
  }
  return data
@@ -1235,23 +1293,63 @@ function installRecharge(api, onCompleted, onBinding) {
 
 const panel=$('userPanel')
 for(const d of [panel,$('rechargeDialog')])d.querySelector('[data-dismiss]').onclick=()=>d.close()
-async function displaySummary(){
- const auth=session
- $('accountStats').textContent='正在查询…'
- $('levelLabel').replaceChildren()
- $('usernameLabel').textContent=''
- $('rechargeOpen').disabled=true
- try{
- const d=await post({action:'account-summary',session})
- if(auth!==session)return
- $('usernameLabel').textContent=d.account
- $('levelLabel').innerHTML=vipBadge(d.rank)
- $('accountStats').textContent='剩余积分 '+(d.credits??(d.active?'暂不可用':0))+' · 累计充值 '+d.paid+' USDT'+(!d.bound?' · 请先登录客户端绑定设备':!d.active?' · 请先领取新人福利':'')
- $('rechargeOpen').disabled=!d.active||!d.bound
- }catch(e){$('accountStats').textContent=e.message;if(!session){panel.close();render();openAuth()}}
+const silk=panel.querySelector('.walletArt g')
+for(let i=0;i<30;i++){
+ const path=document.createElementNS('http://www.w3.org/2000/svg','path')
+ path.setAttribute('d',`M 35 ${185+i*2} C 210 ${84+i*4} 256 ${252-i*6} 366 ${68-i*3} Q 413 ${-10+i*3} 477 ${32+i*2}`)
+ silk.append(path)
 }
-$('accountEntry').onclick=()=>{if(!session)return openAuth();panel.showModal();displaySummary()}
+let summaryId=0,quotaId=0
+function resetAccount(){
+ for(const id of ['levelLabel','usernameLabel','deviceState','accountQuota','accountStats'])$(id).replaceChildren()
+ $('deviceState').classList.remove('bound')
+ $('balanceAmount').textContent=$('paidAmount').textContent='—'
+ $('rechargeOpen').disabled=true
+}
+async function displaySummary(){
+ if(!panel.open)return
+ if(!session){panel.close();render();openAuth();return}
+ const auth=session,id=++summaryId
+ $('refreshAccount').disabled=true
+ $('accountStats').textContent='正在刷新…'
+ try{
+ const d=await post({action:'account-summary',session:auth})
+ if(id!==summaryId||auth!==session)return
+ $('usernameLabel').textContent=d.account
+ $('levelLabel').innerHTML=vipBadge(d.rank,'accountVip')||'普通会员'
+ $('deviceState').textContent=d.bound?'设备已绑定':'设备未绑定'
+ $('deviceState').classList.toggle('bound',!!d.bound)
+ const value=d.credits??(d.active?null:0)
+ $('balanceAmount').textContent=value==null?'—':Number(value).toLocaleString('zh-CN')
+ $('balanceAmount').classList.toggle('compact',$('balanceAmount').textContent.length>7)
+ $('paidAmount').textContent=Number(d.paid).toLocaleString('zh-CN',{maximumFractionDigits:4})
+ $('accountStats').textContent=!d.bound?'请先登录电脑客户端绑定设备':!d.active?'请先领取新人福利':value==null?'积分暂不可用，请刷新重试':''
+ $('rechargeOpen').disabled=!d.active||!d.bound
+ }catch(e){
+ if(id!==summaryId)return
+ if(!session){panel.close();render();openAuth();return}
+ $('accountStats').textContent=message(e)
+ }finally{if(id===summaryId)$('refreshAccount').disabled=false}
+}
+async function loadQuota(){
+ const auth=session,id=++quotaId
+ try{
+ const d=await post({action:'gift-info',session:auth})
+ if(!panel.open||auth!==session||id!==quotaId)return
+ profile=d;render()
+ $('accountQuota').textContent=''
+ if(d.bound&&d.enabled){
+ const left=Math.max(0,3-Math.max(d.used||0,d.deviceUsed||0))
+ $('accountQuota').textContent=left?'本月剩余 '+left+' 次':'本月已领满'
+ }
+ }catch{if(!session&&panel.open){panel.close();render();openAuth()}}
+}
+$('accountEntry').onclick=()=>{if(!session)return openAuth();resetAccount();panel.showModal();displaySummary();loadQuota()}
+$('refreshAccount').onclick=()=>{displaySummary();loadQuota()}
+$('accountGifts').onclick=()=>{panel.close();$('showGifts').click()}
+panel.addEventListener('close',()=>{summaryId++;quotaId++;resetAccount()})
 $('siteLogout').onclick=()=>{session='';profile=null;requestId++;panel.close();section(false)}
+
 installRecharge({
  rechargeStatus:orderId=>post({session,action:'recharge-status',orderId}),
  rechargeCreate:selection=>post({session,action:'recharge-create',...selection}),
