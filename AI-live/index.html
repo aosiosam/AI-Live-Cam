@@ -83,14 +83,14 @@ body:has(#authView[open]){overflow:hidden}
 #authView .media:after{content:"";position:absolute;inset:0;background:linear-gradient(150deg,#04051280,transparent 32%,transparent 70%,#04041155)}
 #authView .wordmark{position:absolute;top:30px;left:32px;font:bold 22px/1 system-ui;color:white;z-index:1;display:flex;align-items:center;gap:10px;letter-spacing:-.6px}
 #authView .wordmark svg{width:30px;height:30px}
-#authView .sheet{background:linear-gradient(150deg,#eff2fa,#e8ecf9);transform:translateX(105vw);display:flex;overflow:auto;overscroll-behavior:contain;padding:74px clamp(16px,2.3vw,42px) 50px}
+#authView .sheet{background:linear-gradient(150deg,#eff2fa,#e8ecf9);transform:translateX(105vw);display:flex;overflow:auto;overscroll-behavior:contain;padding:58px clamp(16px,2.3vw,42px) 24px}
 #authView.enter :is(.media,.sheet){transform:translateX(0)}
 #authView .dismiss{position:absolute;z-index:3;right:18px;top:17px;width:36px;height:36px;border-radius:50%;background:#fff;color:#34344a;font-size:25px;box-shadow:0 3px 14px #494a9017;opacity:0;transition:opacity .18s}
 #authView.enter .dismiss{opacity:1;transition-delay:.32s}
 #authView .dismiss:hover{color:#6521eb}
 #authView .stack{width:100%;max-width:496px;margin:auto;text-align:center}
-#authView .card{position:relative;background:white;border-radius:23px;padding:0 clamp(22px,3vw,54px);box-shadow:0 6px 36px #6361df24;display:flow-root}
-#authView h2{font-size:clamp(28px,2.45vw,38px);font-weight:850;color:#101016;letter-spacing:-1.2px;margin:-.85em 0 32px;line-height:1.25}
+#authView .card{position:relative;background:white;border-radius:23px;padding:26px clamp(22px,3vw,54px) 24px;box-shadow:0 6px 36px #6361df24;display:flow-root}
+#authView h2{font-size:clamp(28px,2.45vw,38px);font-weight:850;color:#101016;letter-spacing:-1.2px;margin:0 0 24px;line-height:1.25}
 #authView .field{display:flex;align-items:center;gap:12px;padding:0 23px;height:56px;border:1px solid #252531;border-radius:9999px;background:var(--pill-bg);color:#fff;box-shadow:0 7px 19px #6552fa42,0 0 16px #7970ff21;transition:.24s}
 #authView .field:focus-within{border-color:#9664ff;color:#bc9bff;box-shadow:0 0 0 3px #9367ff36,0 7px 22px #6251f94d}
 #authView .field svg{width:21px;height:21px;flex:none;fill:currentColor}
@@ -108,10 +108,10 @@ body:has(#authView[open]){overflow:hidden}
 #authView [type=checkbox]{margin:0;width:15px;height:15px;accent-color:#7026ed}
 #authView .link,#authView a{display:inline;color:#6921e9;font-weight:600;padding:0;margin:0;background:none;text-decoration:none;white-space:normal}
 #authView .link:hover,#authView a:hover{text-decoration:underline}
-#authView .primary{display:block;width:min(100%,232px);height:48px;margin:20px auto -9px;border-radius:9999px;background:var(--auth-gradient);color:white;font-weight:750;box-shadow:0 7px 19px #6931e950;transition:.22s}
+#authView .primary{display:block;width:min(100%,232px);height:48px;margin:20px auto 0;border-radius:9999px;background:var(--auth-gradient);color:white;font-weight:750;box-shadow:0 7px 19px #6931e950;transition:.22s}
 #authView .primary:hover{transform:translateY(-2px);box-shadow:0 9px 24px #6931e969}
 #authView button:disabled{opacity:.6;cursor:wait}
-#authView .switcher{font-size:14px;color:#676c83;margin:29px 0 0}
+#authView .switcher{font-size:14px;color:#676c83;display:flex;justify-content:center;flex-wrap:wrap;gap:0 6px;margin:18px 0 0}
 #authView .feedback{display:block;font-size:14px;color:#a33052;margin:14px 0 0;overflow-wrap:anywhere}
 #authView .feedback:empty{display:none}
 #authView .reader{background:white;padding:26px 22px;border-radius:22px;box-shadow:0 6px 36px #6361df21}
@@ -132,15 +132,40 @@ body:has(#authView[open]){overflow:hidden}
 header{gap:6px;font-size:clamp(15px,4.7vw,20px)}
 header img{max-width:15%;object-fit:contain}
 #authView[open]{width:min(94vw,490px);height:min(94dvh,800px);grid-template-columns:100%;grid-template-rows:min(20dvh,165px) 1fr}
-#authView .sheet{padding:54px 16px 30px}
+#authView .sheet{padding:16px}
 #authView .media img{object-position:center 34%}
 #authView .wordmark{top:18px;left:16px;font-size:18px}
 #authView .dismiss{top:13px;right:13px}
 #authView .field{padding:0 17px;height:54px}
 #authView h2{margin-bottom:25px}
 }
-@media(max-height:680px) and (max-width:760px){#authView[open]{grid-template-rows:0 1fr}#authView .sheet{padding-top:80px}}
+@media(max-height:680px) and (max-width:760px){#authView[open]{grid-template-rows:0 1fr}#authView .sheet{padding-top:55px}}
 @media(prefers-reduced-motion:reduce){#authView *,#authView::backdrop,#accountEntry{transition:none!important}}
+
+@media(max-height:680px),(max-width:760px) and (max-height:790px){
+ #authView .sheet{padding-block:54px 12px}
+ #authView .card{padding-block:16px}
+ #authView h2{font-size:26px;margin-bottom:16px}
+ #authView .field{height:clamp(42px,8.4dvh,52px)}
+ #authView .field+.field{margin-top:12px}
+ #authView .extra label{margin:12px 0}
+ #authView .agreement{margin-top:16px}
+ #authView.register .agreement{margin-top:4px}
+ #authView #authSubmit{height:44px;margin-top:14px}
+ #authView .switcher{margin-top:12px}
+ #authView #inviteHint{margin:-6px auto 10px}
+}
+@media(max-width:760px) and (min-height:681px){#authView .sheet{padding-top:16px}}
+@media(max-height:510px){
+ #authView[open]{height:96dvh}
+ #authView .sheet{padding-block:8px}
+ #authView .dismiss{top:8px;right:8px;width:30px;height:30px}
+ #authView .card{padding-block:10px}
+ #authView h2{font-size:22px;margin-bottom:10px}
+ #authView .field{height:38px}
+ #authView #authSubmit{height:38px;margin-top:9px}
+ #authView .switcher{margin-top:8px}
+}
 [hidden]{display:none!important}
 header{width:min(94%,860px);padding:0 18px;gap:12px}
 header .sections{margin-left:auto;gap:clamp(12px,2vw,32px);display:flex;align-items:center}
@@ -1602,7 +1627,7 @@ holder.innerHTML='<svg viewBox="0 0 40 24" fill="none" stroke="currentColor" str
 holder.append(picker)
 header.append(holder)
 const memory=new WeakMap()
-const ignore='script,style,textarea,code,svg,#languagePicker,#usernameLabel,#customerPhone,#accountName,#rechargeRecipient,#inviteLink,.image-name'
+const ignore='script,style,textarea,code,svg,#languagePicker,#usernameLabel,#customerPhone,#rechargeRecipient,#inviteLink,.image-name'
 const terms=Object.keys(dict).sort((a,b)=>b.length-a.length)
 function tr(s){
  if(!s||lang==='zh-CN'||!/[一-龥]/.test(s))return s
