@@ -106,7 +106,7 @@ with tempfile.TemporaryDirectory() as tmp:
     for item in frameworks.rglob("*"):
         if item.is_symlink() or not item.is_file():
             continue
-        if item.suffix == ".dylib" or item.name in ("chrome_crashpad_handler", "ShipIt"):
+        if item.suffix == ".dylib" or item.name in ("chrome_crashpad_handler", "ShipIt","app_shim_loader"):
             sign(item)
     for suffix in ["*.xpc","*.app","*.framework"]:
         for item in sorted(frameworks.rglob(suffix),key=lambda x: -len(x.parts)):
@@ -122,3 +122,4 @@ with tempfile.TemporaryDirectory() as tmp:
         run("xcrun","stapler","staple",app)
         run("spctl","--assess","--type","execute",app)
         run("ditto","-c","-k","--keepParent",app,root / ("AI-live-Cam-mac-"+arch+".zip"))
+
