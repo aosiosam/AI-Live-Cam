@@ -23,7 +23,7 @@ identity = os.getenv("SIGN_IDENTITY")
 bundle_id = "com.ai-live-cam.studio"
 camera_id = bundle_id + ".camera"
 group = team + ".livecam"
-version = os.getenv("BUILD_NUMBER", "1225")
+version = os.getenv("BUILD_NUMBER", "1226")
 
 def run(*args):
     subprocess.run(args, check=True)
@@ -71,7 +71,7 @@ with tempfile.TemporaryDirectory() as tmp:
     data = Path("app.asar").read_bytes()
     length = struct.unpack_from("<I", data, 12)[0]
     digest = hashlib.sha256(data[16:16+length]).hexdigest()
-    common = dict(CFBundleVersion=version, CFBundleShortVersionString="1.2.25", LSMinimumSystemVersion="13.0")
+    common = dict(CFBundleVersion=version, CFBundleShortVersionString="1.2.26", LSMinimumSystemVersion="13.0")
     props.update(common)
     props.update(CFBundleName="AI-live-Cam", CFBundleDisplayName="AI-live-Cam",
         CFBundleIdentifier=bundle_id, CFBundleExecutable="CameraHost",
