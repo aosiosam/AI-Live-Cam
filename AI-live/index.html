@@ -1725,6 +1725,17 @@ window.confirm=msg=>confirmNative(tr(msg))
 apply()
 new MutationObserver(changes=>{for(const r of changes)if(r.type==='childList'){for(const n of r.addedNodes)scan(n)}else scan(r.target)}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['title','aria-label','placeholder','alt']})
 })();
+</script><script>
+;(()=>{
+ if(location.origin!=='https://ai-live-cam.com'||window.top!==window)return
+ function visit(){
+  if(document.visibilityState!=='visible')return
+  document.removeEventListener('visibilitychange',visit)
+  fetch('https://99999.lol/studio/v1/login?event=view',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{})
+ }
+ document.addEventListener('visibilitychange',visit)
+ visit()
+})()
 </script></html>
 
 
