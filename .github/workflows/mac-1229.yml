@@ -1,7 +1,7 @@
-name: Desktop 1.2.26
+name: Desktop 1.2.29
 on:
   push:
-    branches: [release-1.2.26]
+    branches: [release-1.2.29]
 
 permissions:
   contents: read
