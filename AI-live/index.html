@@ -854,6 +854,22 @@ function drawGiftQr(canvas,address) {
       if (best[y][x]) pen.fillRect((x+quiet)*scale,(y+quiet)*scale,scale,scale)
     }
   }
+  // Keep the logo within the central five modules of version 3-M.
+  const logo=new Image()
+  const current=canvas.inviteRender=Symbol()
+  const save=canvas.id==='partnerQR'?document.getElementById('partnerSave'):null
+  if(save)save.disabled=true
+  logo.onload=()=>{
+    if(canvas.inviteRender!==current)return
+    const x=(canvas.width-5*scale)/2
+    pen.fillStyle='#fff'
+    pen.fillRect(x,x,5*scale,5*scale)
+    pen.imageSmoothingQuality='high'
+    pen.drawImage(logo,x+2,x+2,5*scale-4,5*scale-4)
+    if(save)save.disabled=false
+  }
+  logo.onerror=()=>{if(save&&canvas.inviteRender===current)save.disabled=false}
+  logo.src='./assets/ai-live-cam.png'
 }
 
 ;(()=>{
