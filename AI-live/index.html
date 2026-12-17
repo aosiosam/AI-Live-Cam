@@ -862,6 +862,7 @@ const api='https://99999.lol/studio/v1/login'
 const home='https://ai-live-cam.com/AI-live/'
 const $=id=>document.getElementById(id)
 const modal=$('authView'), form=$('siteForm')
+let agentInvite=/^#@[a-zA-Z0-9_-]{8}$/.test(location.hash)?location.hash.slice(2):''
 const invitation=/^#[a-zA-Z0-9_-]{8}$/.test(location.hash)?location.hash.slice(1):''
 let session='',profile=null,register=false,busy=false,perks=false,closeTimer,requestId=0
 function section(show){
@@ -968,10 +969,10 @@ form.onsubmit=async e=>{
  busy=true;render()
  let created=false
  try{
- if(register){await post({phone,password,action:'register',invite:invitation});created=true}
+ if(register){await post({phone,password,action:'register',invite:invitation,agentInvite});created=true}
  profile=await post({phone,password,action:'gift-info'})
  session=profile.session
- if(invitation)history.replaceState(null,'',location.pathname)
+ if(invitation||agentInvite)history.replaceState(null,'',location.pathname);agentInvite=''
  const openInvite=inviteAfterLogin&&profile.bound&&profile.enabled&&!profile.canRedeem
  closeAuth();section(perks||created)
  if(openInvite)modal.addEventListener('close',share,{once:true})
@@ -1643,7 +1644,7 @@ installRecharge({
 $('rechargeDialog').addEventListener('close',()=>{if(panel.open)displaySummary()})
 })()
 
-if(invitation){section(true);openAuth(true)}
+if(agentInvite){section(false);openAuth(true)}else if(invitation){section(true);openAuth(true)}
 else section(location.hash==='#perks')
 })()
 
