@@ -1568,7 +1568,7 @@ function installRecharge(api, onCompleted, onBinding) {
     feedbackText(openOrder(order) ? '当前账号有一笔待处理订单。' : '')
     render()
   }
-  el('rechargeContact').onclick = () => { dialog.close(); window.open('https://t.me/Xc8111','_blank','noopener') }
+  el('rechargeContact').onclick = () => { dialog.close(); window.open('https://99999.lol/studio-downloads/support','_blank','noopener') }
   for (const button of dialog.querySelectorAll('[data-payment-copy]')) {
     button.onclick = async () => {
       if (view !== 'order' || !paymentReady(order)) { render(); return }
