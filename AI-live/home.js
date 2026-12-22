@@ -4,29 +4,64 @@ const demo = document.getElementById('clipPanel')
 const offers = document.getElementById('offersPanel')
 const clipStatus = demo.querySelector('.clipStatus')
 const clipBar = demo.querySelector('.clipNav')
-const clips = ['default', 'real-person', 'anime', 'otome-character']
-const clipLabels = ['默认效果', '真人', '动漫', '乙女角色']
+const demoLists = {
+  Classic: [
+    ['默认效果','default.webm'],
+    ['真人','real-person.webm'],
+    ['动漫','anime.webm'],
+    ['乙女角色','otome-character.webm']
+  ],
+  Ultra: [
+    ['01','ultra-1-ef78c9fd.mp4','ultra-1-ef78c9fd-avc.mp4'],
+    ['02','ultra-2-dd9f5ab2.mp4','ultra-2-dd9f5ab2-avc.mp4'],
+    ['03','ultra-3-856c0aa8.mp4','ultra-3-856c0aa8-avc.mp4'],
+    ['04','ultra-4-5f3db960.mp4','ultra-4-5f3db960-avc.mp4']
+  ]
+}
+let clips = demoLists.Classic
 let clipIndex = 0
+let playRequest = 0
 function showClip(index) {
   clipIndex = index
   clipStatus.textContent = ''
   Array.from(clipBar.children).forEach((btn, i) => btn.setAttribute('aria-current',String(i === index)))
-  video.src = './assets/' + clips[index] + '.webm'
-  video.play().catch(e => {
-    if (e.name === 'NotAllowedError') clipStatus.textContent = '点击播放开始观看'
-  })
+  const [,original,compat] = clips[index]
+  function loadClip(file) {
+    const request = ++playRequest
+    function unavailable() {
+      if (!demo.open || request !== playRequest) return
+      if (compat && file !== compat) return loadClip(compat)
+      clipStatus.textContent = '视频暂时无法加载，请重新选择片段'
+    }
+    video.onerror = unavailable
+    video.onloadedmetadata = () => { if (!video.videoWidth) unavailable() }
+    video.src = './assets/' + file
+    video.play().catch(e => {
+      if (request !== playRequest || !demo.open || e.name === 'AbortError') return
+      if (e.name === 'NotAllowedError') clipStatus.textContent = '点击播放开始观看'
+      else unavailable()
+    })
+  }
+  const hevc = compat && video.canPlayType('video/mp4; codecs="hvc1.1.6.L93.B0"')
+  loadClip(!compat || hevc ? original : compat)
 }
-clipLabels.forEach((label, i) => {
-  const b = document.createElement('button')
-  b.type = 'button'
-  b.textContent = label
-  b.onclick = () => showClip(i)
-  clipBar.append(b)
-})
 video.onended = () => { if (demo.open) showClip((clipIndex + 1) % clips.length) }
-video.onerror = () => { if (demo.open) clipStatus.textContent = '视频暂时无法加载，点击圆点重试' }
 for (const btn of document.querySelectorAll('.playSample')) {
-  btn.onclick = () => { demo.showModal(); showClip(Number(btn.dataset.clip)) }
+  btn.onclick = () => {
+    const edition = btn.closest('[data-edition]').dataset.edition
+    clips = demoLists[edition]
+    demo.dataset.series = edition
+    clipBar.replaceChildren(...clips.map(([label], i) => {
+      const b = document.createElement('button')
+      b.type = 'button'
+      b.textContent = label
+      if (edition === 'Ultra') b.setAttribute('aria-label', 'Ultra ' + label)
+      b.onclick = () => showClip(i)
+      return b
+    }))
+    demo.showModal()
+    showClip(0)
+  }
 }
 document.querySelector('#showPerks').onclick = () => offers.showModal()
 for (const dialog of [demo, offers]) {
@@ -38,6 +73,9 @@ for (const dialog of [demo, offers]) {
   }
 }
 demo.onclose = () => {
+  if (demo.open) return
+  ++playRequest
+  video.onerror = video.onloadedmetadata = null
   video.pause()
   video.removeAttribute('src')
   video.load()

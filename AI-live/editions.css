@@ -155,6 +155,10 @@ body main#homeView,html:lang(en) body main#homeView{
 .landingPanel .closeLanding{font:28px/1 sans-serif;width:42px;height:42px;border-radius:50%}
 .landingPanel .closeLanding:hover{background:#ffffff14}
 #clipPanel video{display:block;width:100%;max-height:64svh;background:#000;aspect-ratio:16/9;object-fit:contain}
+#clipPanel[data-series="Ultra"]{width:min(92vw,max(320px,48svh))}
+#clipPanel[data-series="Ultra"] video{width:min(100%,48svh);aspect-ratio:3/4;margin-inline:auto}
+#clipPanel[data-series="Ultra"] #clipTitle::before{content:"Ultra · ";color:#e6a3ff}
+#clipPanel[data-series="Ultra"] .clipNav button[aria-current=true]{background:linear-gradient(110deg,#6532d7,#a027bd)}
 .clipNav{display:flex;align-items:center;justify-content:center;gap:5px;margin:9px;flex-wrap:wrap}
 .clipNav button{color:#c1cbe3;min-height:32px;height:auto;font-size:14px;padding:6px 14px;border-radius:40px}
 .clipNav button[aria-current=true],#offersPanel .helpLink{background:#125eed;color:#fff}
