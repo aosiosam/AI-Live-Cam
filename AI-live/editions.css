@@ -24,15 +24,10 @@ body:has(.landingPanel[open]){overflow:hidden}
 #siteNav .brandIcon{display:block;height:83%;max-width:none;aspect-ratio:1;object-fit:contain;width:auto;flex:none;border-radius:22%}
 #siteNav .logoName{display:block;font-size:calc(var(--unit)*2.08);font-weight:765;letter-spacing:-.035em;line-height:1;white-space:nowrap}
 #siteNav .sections{display:flex;height:100%;align-items:center;margin:0 0 0 auto;gap:calc(var(--unit)*3.55);min-width:0;width:auto;max-width:none}
-#siteNav #showPerks{width:auto;white-space:normal}
-#siteNav .sections button,#siteNav #accountEntry{
+#siteNav #accountEntry{
  font-family:var(--ui);font-size:calc(var(--unit)*1.44);color:#f6f7ff;
  font-weight:640;line-height:1.15;display:flex;align-items:center;justify-content:center;
  white-space:nowrap;height:100%;min-width:0;transition:color .2s,filter .2s,transform .2s
-}
-#siteNav .sections button:hover{color:#6cd3ff}
-#siteNav .sections button[aria-current=true]::after{
- inset:auto 0 13% 0;height:max(3px,calc(var(--unit)*.26));background:linear-gradient(90deg,#11c6f9,#21a3ff);border-radius:3px
 }
 #siteNav #accountEntry{
  font-weight:700;height:71%;border:1px solid #2688fa;min-width:calc(var(--unit)*6.96);padding:0 .95em;
@@ -147,7 +142,6 @@ body main#homeView,html:lang(en) body main#homeView{
 .editionVersion span{font-size:85%}
 .playSample{position:absolute;right:2.55%;bottom:4.8%;padding:0;display:grid;place-items:center;width:6.85cqw;height:6.85cqw;min-width:34px;min-height:34px;border-radius:50%;filter:drop-shadow(0 2px 5px #0006);transition:transform .2s}
 .playSample svg{width:100%;height:100%}
-.balanceNote{font:400 max(14px,calc(var(--unit)*1.35))/1.55 var(--ui);color:#e3e6ee;letter-spacing:.012em;margin:calc(var(--unit)*1.84) auto 0;text-wrap:balance}
 .landingPanel{padding:0 0 20px;border:1px solid #334462;background:#0b1323;color:#e2eafb;border-radius:20px;box-shadow:0 12px 78px #000b}
 #clipPanel{width:min(92vw,970px);max-height:94svh}
 .landingPanel::backdrop{background:#010617db;backdrop-filter:blur(10px)}
@@ -161,11 +155,9 @@ body main#homeView,html:lang(en) body main#homeView{
 #clipPanel[data-series="Ultra"] .clipNav button[aria-current=true]{background:linear-gradient(110deg,#6532d7,#a027bd)}
 .clipNav{display:flex;align-items:center;justify-content:center;gap:5px;margin:9px;flex-wrap:wrap}
 .clipNav button{color:#c1cbe3;min-height:32px;height:auto;font-size:14px;padding:6px 14px;border-radius:40px}
-.clipNav button[aria-current=true],#offersPanel .helpLink{background:#125eed;color:#fff}
+.clipNav button[aria-current=true]{background:#125eed;color:#fff}
 .clipStatus:empty{display:none}
 #clipPanel>div:last-child{font-size:13px;color:#adbace;padding-inline:1em}
-#offersPanel p{padding:0 20px;font-size:18px}
-#offersPanel .helpLink{display:inline-block;font-weight:580;font-size:15px;padding:.72em 2em;margin:8px auto 12px;max-width:90%;white-space:normal}
 :is(#siteNav,#homeView,.landingPanel) :focus-visible{outline:3px solid #a6ebff;outline-offset:3px}
 @media(max-width:910px){
  :root{--unit:1vw}
@@ -173,17 +165,15 @@ body main#homeView,html:lang(en) body main#homeView{
  #siteNav .brandIcon{height:76%}
  #siteNav .logoName{font-size:22px}
  #siteNav .sections{gap:2.7vw}
- #siteNav #accountEntry,#siteNav .sections button{font-size:15px}
+ #siteNav #accountEntry{font-size:15px}
  #siteNav #accountEntry{border-radius:12px;min-width:75px;margin-left:0}
  #siteNav .language-control{width:45px}
  .editionHero{padding:4vw 0}
  #homeView .editionHero .heroTags{font-size:2.4vw}
- .balanceNote{font-size:14px;margin-top:22px}
 }
 @media(max-width:800px){
  :root{--landing:min(94vw,640px)}
  #siteNav{width:var(--landing);margin-top:12px}
- #siteNav #showHome{display:none}
  #siteNav .sections{gap:12px}
  #siteNav .language-control{margin:0}
  .editionHero{padding:clamp(26px,5vw,36px) 0}
@@ -197,23 +187,21 @@ body main#homeView,html:lang(en) body main#homeView{
  .editionGrid{grid-template-columns:minmax(0,1fr);gap:15px}
  .edition{border-radius:17px}
  .editionFrame{border-radius:16px}
- .balanceNote{margin:18px auto 14px;padding:0 8px;letter-spacing:0;font-size:clamp(13px,3.24vw,15px)}
  .playSample{right:3%}
 }
 @media(max-width:560px){
  #siteNav{height:50px;min-height:0;gap:6px;padding:0 9px}
  #siteNav .brandIcon{height:71%}
  #siteNav .logoName{font-size:clamp(15px,4vw,20px)}
- #siteNav #accountEntry,#siteNav .sections button{font-size:13px}
+ #siteNav #accountEntry{font-size:13px}
  #siteNav #accountEntry{min-width:50px;margin:0;padding:0 10px;white-space:normal;height:76%;max-width:22vw}
  #siteNav .sections{gap:6px;flex:1;justify-content:flex-end}
- #siteNav .sections button{white-space:normal;overflow-wrap:anywhere;font-size:12px}
  #siteNav .language-control{width:33px}
  #siteNav .language-control svg{width:100%}
  .editionVersion{font-size:3.1cqw}
  .edition .downloadEdit{width:44.5%;height:17%;top:65%}
  .edition .editionVersion{width:44.5%}
 }
-@media(max-width:380px){#siteNav .brandIcon{height:59%}#siteNav .sections button,#siteNav #accountEntry{font-size:11px}#siteNav #accountEntry{padding:0 5px}}
+@media(max-width:380px){#siteNav .brandIcon{height:59%}#siteNav #accountEntry{font-size:11px;padding:0 5px}}
 @media(max-width:355px){.edition .downloadEdit,.edition .editionVersion{width:49.5%}}
 @media(prefers-reduced-motion:reduce){#siteNav *,#homeView *{transition:none!important}}

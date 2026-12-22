@@ -545,7 +545,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #rechargeDialog .sale{font-style:normal;font-size:12px;color:#ffdcad;font-weight:600}
 #rechargeDialog .recharge-plan [hidden]{display:none!important}
 </style>
-<link rel="stylesheet" href="./editions.css?v=ultra4">
+<link rel="stylesheet" href="./editions.css?v=compact1">
 <link rel="preload" as="image" href="./assets/editions.png">
 <script>
 document.documentElement.dataset.system='windows'
@@ -553,10 +553,7 @@ document.documentElement.dataset.system='windows'
 <header id="siteNav">
   <img class="brandIcon" src="./assets/ai-live-cam.png" alt="" width="60" height="60">
   <span class="logoName" translate="no">AI-live-cam</span>
-  <nav class="sections" aria-label="官网导航">
-    <button id="showHome" type="button" aria-current="true">首页</button>
-    <button id="showPerks" class="editionLabel" type="button" aria-haspopup="dialog" data-label="benefits">邀请福利</button>
-  </nav>
+  <div class="sections"></div>
   <button id="accountEntry" aria-haspopup="dialog">登录</button>
 </header>
 <main id="homeView">
@@ -600,7 +597,6 @@ document.documentElement.dataset.system='windows'
 </article>
 
   </div>
-  <div class="balanceNote editionLabel" data-label="note">经典版使用积分，超清版使用时长。两种余额独立计算，不可互换。</div>
 </main>
 <dialog id="clipPanel" class="landingPanel" aria-labelledby="clipTitle">
   <div class="landingPanelHead">
@@ -611,14 +607,6 @@ document.documentElement.dataset.system='windows'
   <div class="clipStatus" role="status"></div>
   <nav class="clipNav" aria-label="选择演示视频"></nav>
   <div class="editionLabel" data-label="sample">演示片段仅供参考，非版本实测。</div>
-</dialog>
-<dialog id="offersPanel" class="landingPanel" aria-labelledby="offersTitle">
-  <div class="landingPanelHead">
-    <strong class="editionLabel" id="offersTitle" data-label="benefits">邀请福利</strong>
-    <button class="closeLanding" type="button" aria-label="关闭">×</button>
-  </div>
-  <p class="editionLabel" data-label="noOffer">当前暂无邀请活动</p>
-  <a href="https://99999.lol/studio-downloads/support" class="helpLink" target="_blank" rel="noopener noreferrer">联系客服</a>
 </dialog>
 
 <dialog id="userPanel" aria-labelledby="panelTitle">
@@ -713,7 +701,7 @@ document.documentElement.dataset.system='windows'
 
 
 <script src="./edition-locales.js"></script>
-<script src="./home.js?v=ultra4"></script>
+<script src="./home.js?v=compact1"></script>
 <script>
 /*
  * QR Code Model 2, byte mode, version 3-M. Based on the MIT-licensed QRCode
@@ -905,7 +893,7 @@ const modal=$('authView'), form=$('siteForm')
 let agentInvite=/^#@[a-zA-Z0-9_-]{8}$/.test(location.hash)?location.hash.slice(2):''
 
 let session='',profile=null,register=false,busy=false,closeTimer,requestId=0
-function section(){ $('showHome').setAttribute('aria-current','true');window.scrollTo({top:0,behavior:'instant'})
+function section(){ window.scrollTo({top:0,behavior:'instant'})
 
 
 
@@ -980,7 +968,6 @@ function closeAuth(){
  modal.classList.remove('enter')
  closeTimer=setTimeout(()=>{modal.close();form.reset();$('pass').type='password';$('reveal').setAttribute('aria-pressed','false')},matchMedia('(prefers-reduced-motion:reduce)').matches?0:330)
 }
-$('showHome').onclick=()=>section(false)
 
 
 $('dismiss').onclick=closeAuth

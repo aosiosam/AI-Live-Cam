@@ -1,7 +1,6 @@
 /* The landing page keeps the site's existing account, language and referral logic. */
 const video = document.querySelector('#clipPanel video')
 const demo = document.getElementById('clipPanel')
-const offers = document.getElementById('offersPanel')
 const clipStatus = demo.querySelector('.clipStatus')
 const clipBar = demo.querySelector('.clipNav')
 const demoLists = {
@@ -63,14 +62,11 @@ for (const btn of document.querySelectorAll('.playSample')) {
     showClip(0)
   }
 }
-document.querySelector('#showPerks').onclick = () => offers.showModal()
-for (const dialog of [demo, offers]) {
-  dialog.querySelector('.closeLanding').onclick = () => dialog.close()
-  dialog.onclick = event => {
-    const box = dialog.getBoundingClientRect()
-    if (event.target === dialog && (event.clientX < box.left || event.clientX >= box.right ||
-        event.clientY < box.top || event.clientY >= box.bottom)) dialog.close()
-  }
+demo.querySelector('.closeLanding').onclick = () => demo.close()
+demo.onclick = event => {
+  const box = demo.getBoundingClientRect()
+  if (event.target === demo && (event.clientX < box.left || event.clientX >= box.right ||
+      event.clientY < box.top || event.clientY >= box.bottom)) demo.close()
 }
 demo.onclose = () => {
   if (demo.open) return
@@ -113,7 +109,7 @@ function updateEditionText(locale) {
     }
   })
   const rtl = ['ar','he','fa','ur'].includes(locale)
-  for (const el of document.querySelectorAll('.editionPrice, .balanceNote, .heroTags, .editionHero h1'))
+  for (const el of document.querySelectorAll('.editionPrice, .heroTags, .editionHero h1'))
     el.dir = rtl ? 'rtl' : 'ltr'
   for (const btn of document.querySelectorAll('.playSample')) {
     const label = strings.play + ' · ' + btn.closest('article').dataset.edition
