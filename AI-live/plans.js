@@ -57,7 +57,7 @@
       } else if (!classic && item.limited) {
         badge = `<small class="offerBadge">${rate < 100 ? offer(t.saleOff, rate) : t.limited}</small>`
       }
-      const base = classic ? fmt(originalUsdt) : rate < 100 ? `<s>${fmt(originalUsdt,2)}</s>` : '—'
+      const base = classic ? fmt(originalUsdt) : rate < 100 ? `<s>${fmt(Math.trunc(originalUsdt))}</s>` : '—'
       return `<tr><th scope="row">${name}${badge}</th><td>${classic ? fmt(item.points) : duration(item.seconds)}</td>
         ${promo ? '<td class="regular">'+base+'</td>' : ''}
         <td class="amount">${fmt(usdt, classic && rate < 100 ? 2 : 0)}</td></tr>`
