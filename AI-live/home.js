@@ -90,26 +90,9 @@ function updateEditionText(locale) {
   document.querySelectorAll('[data-download]').forEach(el => {
     el.textContent = strings.download.replace('{name}', el.dataset.download)
   })
-  document.querySelectorAll('.editionPrice').forEach(el => {
-    const [first,last] = strings.price.split('{amount}')
-    const digits = document.createElement('b')
-    digits.textContent = el.dataset.amount
-    el.replaceChildren()
-    if (first.trim()) {
-      const prefix = document.createElement('span')
-      prefix.textContent = first.trim()
-      el.append(prefix)
-    }
-    el.append(digits)
-    if (last.trim()) {
-      const suffix = document.createElement('span')
-      suffix.className = 'suffix'
-      suffix.textContent = last.trim()
-      el.append(suffix)
-    }
-  })
+  window.editionPlans?.translate(locale)
   const rtl = ['ar','he','fa','ur'].includes(locale)
-  for (const el of document.querySelectorAll('.editionPrice, .heroTags, .editionHero h1'))
+  for (const el of document.querySelectorAll('.heroTags, .editionHero h1'))
     el.dir = rtl ? 'rtl' : 'ltr'
   for (const btn of document.querySelectorAll('.playSample')) {
     const label = strings.play + ' · ' + btn.closest('article').dataset.edition
@@ -128,7 +111,7 @@ function fitEditionLabels() {
   // Fit translated labels to their own space, independent of the viewport.
   const entries=[]
   for (const frame of document.querySelectorAll('.editionFrame')) {
-    for (const [selector,width] of [['.chargeMode',.45],['.editionPrice',.46],['.downloadEdit',1],['.newEdition',.19],['.editionKind',.20]]) {
+    for (const [selector,width] of [['.chargeMode',.45],['.downloadEdit',1],['.newEdition',.19],['.editionKind',.20]]) {
       const node=frame.querySelector(selector)
       if(!node || !node.textContent.trim())continue
       node.classList.remove('narrowLabel')

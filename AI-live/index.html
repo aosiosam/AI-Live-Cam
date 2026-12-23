@@ -545,7 +545,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #rechargeDialog .sale{font-style:normal;font-size:12px;color:#ffdcad;font-weight:600}
 #rechargeDialog .recharge-plan [hidden]{display:none!important}
 </style>
-<link rel="stylesheet" href="./editions.css?v=compact1">
+<link rel="stylesheet" href="./editions.css?v=plans1">
 <link rel="preload" as="image" href="./assets/editions.png">
 <script>
 document.documentElement.dataset.system='windows'
@@ -568,7 +568,7 @@ document.documentElement.dataset.system='windows'
     <div class="editionPhoto" aria-hidden="true"></div>
     <h2 id="title-classic"><span class="editionName" translate="no">Classic</span><span class="editionKind editionLabel" data-label="classic">经典版</span></h2>
     <div class="chargeMode"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="9.5" ry="4"/><path d="M2.5 5.5v13c0 2.2 4.25 4 9.5 4s9.5-1.8 9.5-4v-13M2.5 12c0 2.2 4.25 4 9.5 4s9.5-1.8 9.5-4"/></svg><span class="editionLabel" data-label="credits">积分计费</span></div>
-    <div class="editionPrice editionLabel" data-amount="10"><b>10</b> USDT 起</div>
+    <button type="button" class="see-price editionLabel" aria-haspopup="dialog" aria-controls="planPrices"><span class="start"></span><span class="callout"><span>查看套餐</span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m5.5 3 5 5-5 5"/></svg></span></button>
     <a class="downloadEdit" id="download-classic" href="https://99999.lol/studio-downloads/windows" download="AI-live-Cam-1.2.57-windows.exe" referrerpolicy="no-referrer">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 4l9-1.27v8.59H1zm10.4-1.47L23 1v10.32H11.4zM1 12.68h9v8.6L1 20zm10.4 0H23V23l-11.6-1.55z"/></svg>
       <span class="editionLabel" data-download="Classic">下载 Classic</span>
@@ -584,7 +584,7 @@ document.documentElement.dataset.system='windows'
     <div class="editionPhoto" aria-hidden="true"></div>
     <h2 id="title-ultra"><span class="editionName" translate="no">Ultra</span><span class="editionKind editionLabel" data-label="ultra">超清版</span><span class="newEdition editionLabel" data-label="new">NEW</span></h2>
     <div class="chargeMode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.25"/><path d="M12 5.7v6.4l5 2.9"/></svg><span class="editionLabel" data-label="time">时长计费</span></div>
-    <div class="editionPrice editionLabel" data-amount="28"><b>28</b> USDT 起</div>
+    <button type="button" class="see-price editionLabel" aria-haspopup="dialog" aria-controls="planPrices"><span class="start"></span><span class="callout"><span>查看套餐</span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m5.5 3 5 5-5 5"/></svg></span></button>
     <a class="downloadEdit" id="download-ultra" href="https://99999.lol/studio-downloads/ultra" download="AI-live-cam-Ultra-2.0.10-x64.exe" referrerpolicy="no-referrer">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 4l9-1.27v8.59H1zm10.4-1.47L23 1v10.32H11.4zM1 12.68h9v8.6L1 20zm10.4 0H23V23l-11.6-1.55z"/></svg>
       <span class="editionLabel" data-download="Ultra">下载 Ultra</span>
@@ -598,6 +598,7 @@ document.documentElement.dataset.system='windows'
 
   </div>
 </main>
+<dialog id="planPrices" class="landingPanel editionLabel" aria-labelledby="price-title"><div class="priceBox"></div></dialog>
 <dialog id="clipPanel" class="landingPanel" aria-labelledby="clipTitle">
   <div class="landingPanelHead">
     <strong class="editionLabel" id="clipTitle" data-label="demo">效果演示</strong>
@@ -631,8 +632,8 @@ document.documentElement.dataset.system='windows'
       <fieldset id="rechargeOptions" aria-label="选择充值金额">
         <div class="recharge-plans">
           <label class="recharge-plan"><input type="radio" name="rechargeChoice" value="3600" checked><b>体验套餐</b><strong>3,600 积分</strong><span>正在获取价格</span><small>约 2 小时</small></label>
-          <label class="recharge-plan"><input type="radio" name="rechargeChoice" value="36000"><b>专业套餐</b><strong>36,000 积分</strong><span>正在获取价格</span><s hidden>68.00 USDT</s><em class="sale" hidden></em><small>约 20 小时</small></label>
-          <label class="recharge-plan"><input type="radio" name="rechargeChoice" value="360000"><b>尊享套餐</b><strong>360,000 积分</strong><span>正在获取价格</span><s hidden>588.00 USDT</s><em class="sale" hidden></em><small>约 200 小时</small></label>
+          <label class="recharge-plan"><input type="radio" name="rechargeChoice" value="36000"><b>专业套餐</b><strong>36,000 积分</strong><span>正在获取价格</span><s hidden></s><em class="sale" hidden></em><small>约 20 小时</small></label>
+          <label class="recharge-plan"><input type="radio" name="rechargeChoice" value="360000"><b>尊享套餐</b><strong>360,000 积分</strong><span>正在获取价格</span><s hidden></s><em class="sale" hidden></em><small>约 200 小时</small></label>
         </div>
         <div class="recharge-custom" hidden>
           <label class="recharge-custom-choice"><input type="radio" name="rechargeChoice" value="custom"><strong>自定义金额</strong></label>
@@ -701,7 +702,9 @@ document.documentElement.dataset.system='windows'
 
 
 <script src="./edition-locales.js"></script>
-<script src="./home.js?v=compact1"></script>
+<script src="./home.js?v=plans1"></script>
+<script src="./plan-locales.js?v=plans1"></script>
+<script src="./plans.js?v=plans1"></script>
 <script>
 /*
  * QR Code Model 2, byte mode, version 3-M. Based on the MIT-licensed QRCode
@@ -1260,11 +1263,13 @@ function customQuote(text) {
 function readCatalog(items) {
   if (!Array.isArray(items) || items.length !== plans.size) return null
   const catalog = new Map()
+  catalog.original = new Map()
   for (const item of items) {
     if (!plans.has(item?.points) || catalog.has(item.points) || typeof item.usdt !== 'number') return null
     const scaled = usdtUnits(String(item.usdt))
     if (!(scaled > 0)) return null
     catalog.set(item.points,scaled)
+    if(Number.isFinite(item.originalUsdt)&&item.originalUsdt>0)catalog.original.set(item.points,item.originalUsdt)
   }
   return catalog
 }
@@ -1446,11 +1451,12 @@ function installRecharge(api, onCompleted, onBinding) {
     for (const input of planInputs) {
       const scaled = catalog?.get(Number(input.value))
       const label=input.closest('label')
-      const listPrice=({36000:68,360000:588})[input.value]
+      const listPrice=catalog?.original?.get(Number(input.value))
       const sale=label.querySelector('.sale')
       if(sale){
-        sale.hidden=!scaled||scaled>=listPrice*10000
+        sale.hidden=!scaled||!listPrice||scaled>=listPrice*10000
         label.querySelector('s').hidden=sale.hidden
+        if(!sale.hidden)label.querySelector('s').textContent=prices.format(listPrice)+' USDT'
         if(!sale.hidden)sale.dataset.off=String(100-Math.round(scaled/(listPrice*100)))
       }
       input.disabled = !scaled
