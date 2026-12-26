@@ -304,3 +304,11 @@ body main#homeView,html:lang(en) body main#homeView{
  #planPrices .priceFoot a{margin-left:auto}
 }
 
+
+#planPrices.classic .trialRules{margin:10px 0 0;font-size:14px;line-height:1.55;color:#c2d3ea;text-wrap:pretty}
+#planPrices.classic .discount{flex-wrap:wrap;line-height:1.45}
+#planPrices.classic td:nth-child(2){white-space:nowrap}
+@media(max-width:595px){
+ #planPrices.classic tr>*{padding-inline:1.3vw}
+ #planPrices.classic .trialRules{font-size:clamp(12px,3.2vw,14px)}
+}

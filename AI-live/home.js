@@ -78,7 +78,7 @@ demo.onclose = () => {
 }
 const localPreview = location.protocol === 'file:' || ['127.0.0.1','localhost'].includes(location.hostname)
 if (location.protocol === 'file:') {
-  document.getElementById('download-classic').href = '../../1.0/AI-live-cam-1.2.57-x64.exe'
+  document.getElementById('download-classic').href = '../../1.0/AI-live-cam-1.2.58-x64.exe'
   document.getElementById('download-ultra').href = '../../2.0/AI-live-cam-2.0-HD-2.0.10-Relay-x64.exe'
 }
 
