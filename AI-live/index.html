@@ -531,6 +531,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #rechargeDialog .recharge-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 #rechargeDialog .recharge-plans.with-trial{grid-template-columns:repeat(2,minmax(0,1fr))}
 #rechargeDialog .trialRules{font-size:13px;line-height:1.6;color:#d6c9f2;text-wrap:pretty}
+#rechargeDialog #redeemRow:not([hidden]){display:flex;align-items:center;gap:9px;margin:12px 0;font-size:14px;line-height:1.5;color:#dccaff;cursor:pointer}
+#rechargeDialog #redeemBonus{width:17px;height:17px;margin:0;padding:0;flex:none;accent-color:#ad81fc}
 #rechargeDialog .recharge-plan{display:grid;position:relative;grid-template-columns:1fr;min-width:0;padding:13px 10px;gap:6px;align-content:start;overflow-wrap:anywhere}
 #rechargeDialog .recharge-plan input{position:absolute;top:15px;right:9px;margin:0;width:14px;height:14px}
 #rechargeDialog .recharge-plan b{font-size:14px;line-height:1.4;color:#dfceff;padding-right:18px}
@@ -637,6 +639,7 @@ document.documentElement.dataset.system='windows'
       <fieldset id="rechargeOptions" aria-label="选择充值金额">
         <div class="recharge-plans editionLabel"></div>
         <p class="trialRules editionLabel" hidden></p>
+        <label id="redeemRow" hidden><input type="checkbox" id="redeemBonus" disabled><span>充值可兑 1800 积分</span></label>
 <p class="recharge-hint">按每分钟 30 积分估算，实际以直播扣费为准。</p>
       </fieldset>
       <div id="rechargeOpening" hidden><strong>账号开通</strong><p>请联系客服开通账号。</p></div>
@@ -682,6 +685,7 @@ document.documentElement.dataset.system='windows'
 <form id="siteForm" method="dialog">
 <div class="card">
 <h2 id="authTitle">你好，朋友！</h2>
+<p id="inviteHint" hidden>好友邀请你体验 600 积分</p>
 
 <label class="field"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="6"/><path d="M6 13a9 9 0 0 0 12 0q5 2 5 6t-5 4H6q-5 0-5-4t5-6"/></svg><input id="accountName" placeholder="用户名或手机号" aria-label="用户名或手机号" autocomplete="username" required maxlength="32"></label>
 <label class="field"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5 10V8a7 7 0 1 1 14 0v2q3 0 3 3v7q0 3-3 3H5q-3 0-3-3v-7q0-3 3-3m3 0h8V8a4 4 0 0 0-8 0zm3 7v2h2v-2a2 2 0 1 0-2 0"/></svg><input id="pass" type="password" required placeholder="密码" aria-label="密码" autocomplete="current-password" maxlength="256"><button id="reveal" type="button" class="eye" aria-label="显示密码" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12 12 28 2 12Z"/><circle cx="12" cy="12" r="3.4"/></svg></button></label>
@@ -890,7 +894,13 @@ const api='https://99999.lol/studio/v1/login'
 const home='https://ai-live-cam.com/AI-live/'
 const $=id=>document.getElementById(id)
 const modal=$('authView'), form=$('siteForm')
-let agentInvite=/^#@[a-zA-Z0-9_-]{8}$/.test(location.hash)?location.hash.slice(2):''
+function invitation(){
+ const match=/^#(@?)([a-zA-Z0-9_-]{8})$/.exec(location.hash)
+ return !match?null:match[1]?{agentInvite:match[2]}:{invite:match[2]}
+}
+function clearInvitation(){
+ if(invitation())history.replaceState(null,'',location.pathname+location.search)
+}
 
 let session='',profile=null,register=false,busy=false,closeTimer,requestId=0
 function section(){ window.scrollTo({top:0,behavior:'instant'})
@@ -937,6 +947,7 @@ function render(){
 }
 function mode(reg){
  register=reg
+ $('inviteHint').hidden=!(reg&&invitation()?.invite)
  modal.classList.toggle('register',reg)
  $('pass').autocomplete=reg?'new-password':'current-password'
  $('pass').minLength=reg?6:1
@@ -1003,11 +1014,11 @@ form.onsubmit=async e=>{
  busy=true;render()
  let created=false
  try{
- if(register){await post({phone,password,action:'register',agentInvite});created=true}
+ if(register){await post({phone,password,action:'register',...invitation()});created=true;clearInvitation()}
  profile=await post({phone,password,action:'gift-info'})
  session=profile.session
  syncPlanAccount()
- if(agentInvite)history.replaceState(null,'',location.pathname);agentInvite=''
+ clearInvitation()
 
  closeAuth();section()
 
@@ -1311,6 +1322,8 @@ function installRecharge(api, onCompleted, onBinding) {
   let catalog = null
   const grid = form.querySelector('.recharge-plans')
   const trial = form.querySelector('.trialRules')
+  const bonus = el('redeemBonus')
+  let canRedeem = false
   let displayed = ''
   function renderPlans() {
     const lang=document.documentElement.lang
@@ -1475,6 +1488,10 @@ function installRecharge(api, onCompleted, onBinding) {
     el('rechargeOptions').hidden = !bound
     el('rechargeOptions').disabled = busy || active
     renderPlans()
+    const offerBonus = selecting && bound && !!catalog && !active && canRedeem
+    el('redeemRow').hidden = !offerBonus
+    bonus.disabled = !offerBonus || busy
+    if(!offerBonus)bonus.checked=false
     el('rechargeOpening').hidden = bound
     create.hidden = !selecting || (!bound && !active)
     create.disabled = busy || (!active && !choice())
@@ -1510,6 +1527,7 @@ function installRecharge(api, onCompleted, onBinding) {
       onBinding?.(bound)
       order = reply.order
       catalog=readCatalog(reply)
+      canRedeem=reply.canRedeem===true
       if(catalog)window.editionPlans.updatePrices(reply)
       const changed = quote && (order.kind !== quote.kind || order.points !== quote.points ||
         usdtUnits(order.baseUsdt) !== quote.base)
@@ -1549,7 +1567,7 @@ function installRecharge(api, onCompleted, onBinding) {
     generation++
     form.reset()
     order = null
-    catalog = null
+    canRedeem=false;catalog = null
     bound = false
     busy = false
     view = 'loading'
@@ -1566,6 +1584,10 @@ function installRecharge(api, onCompleted, onBinding) {
     if (!selection) return
     const quote={...selection,base:catalog.get(selection.points).base}
     selection.expectedBase=quote.base*100
+    if(canRedeem && !bonus.disabled && bonus.checked){
+      selection.redeem=true
+      quote.points+=1800
+    }
     const pending = Promise.resolve().then(() => api.rechargeCreate(selection))
     creating = pending
     pending.then(() => { if (creating === pending) creating = null }, () => { if (creating === pending) creating = null })
@@ -1718,7 +1740,12 @@ installRecharge({
 $('rechargeDialog').addEventListener('close',()=>{if(panel.open)displaySummary()})
 })()
 
-section();if(agentInvite)openAuth(true)
+section();if(invitation())openAuth(true)
+window.addEventListener('hashchange',()=>{
+ if(session||busy)return
+ if(!modal.open&&invitation())openAuth(true)
+ else if(modal.open)$('inviteHint').hidden=!(register&&invitation()?.invite)
+})
 
 })()
 
